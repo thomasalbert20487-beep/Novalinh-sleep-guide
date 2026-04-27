@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Linh — Sleep Stack: The Full Reset</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter+Tight:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0908;
+    --bg-elev: #131210;
+    --text: #f0e9d8;
+    --text-dim: #a39d8d;
+    --text-muted: #6e6a5e;
+    --accent: #d4c4a0;
+    --rule: #26241f;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 48px 28px 80px;
+  }
+
+  .brand {
+    text-align: center;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.45em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 64px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  h1.hero {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 900;
+    font-size: clamp(48px, 11vw, 88px);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  h1.hero .italic-accent {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: -0.01em;
+    color: var(--accent);
+  }
+
+  .hero-subtitle {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--text-dim);
+    text-align: center;
+    max-width: 480px;
+    margin: 48px auto 0;
+    font-weight: 400;
+  }
+
+  .summary-bar {
+    margin: 56px 0 0;
+    padding: 22px 24px;
+    background: var(--bg-elev);
+    border: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 28px;
+  }
+
+  .summary-bar .label {
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+
+  .summary-bar .label .small {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    color: var(--text-muted);
+    margin-top: 8px;
+    text-transform: uppercase;
+  }
+
+  .summary-bar .domains {
+    text-align: right;
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  .stats {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+  }
+
+  .stat {
+    padding: 36px 20px;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .stat .num {
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 14px;
+  }
+
+  .stat .num.word {
+    font-size: 32px;
+  }
+
+  .stat .desc {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  .index {
+    margin-top: 48px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .index-row {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    align-items: center;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .index-row .ch-num {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    color: var(--text-muted);
+  }
+
+  .index-row .ch-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  section.chapter {
+    margin-top: 96px;
+    padding-top: 48px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .ch-marker {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  h2.ch-headline {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 800;
+    font-size: clamp(30px, 6.5vw, 46px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    margin-bottom: 36px;
+  }
+
+  h2.ch-headline .italic-accent {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+
+  .body-text {
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+
+  .body-text strong {
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .pull-quote {
+    margin: 36px 0;
+    padding: 24px 28px;
+    background: var(--bg-elev);
+    border-left: 2px solid var(--accent);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.45;
+    color: var(--text);
+  }
+
+  .protocol {
+    margin-top: 40px;
+  }
+
+  .protocol-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 16px;
+    padding: 24px 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .step:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .step-num {
+    font-size: 22px;
+    font-weight: 800;
+    background: var(--bg-elev);
+    border: 1px solid var(--rule);
+    height: 44px;
+    width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+
+  .step-content h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .step-content p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-dim);
+  }
+
+  .cta {
+    margin-top: 96px;
+    padding: 48px 32px;
+    border: 1px solid var(--rule);
+    text-align: center;
+    background: var(--bg-elev);
+  }
+
+  .cta .label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .cta h3 {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 1.15;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    margin-bottom: 16px;
+  }
+
+  .cta h3 .italic-accent {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    color: var(--accent);
+  }
+
+  .cta p {
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.55;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+
+  .disclaimer {
+    margin-top: 72px;
+    padding-top: 32px;
+    border-top: 1px solid var(--rule);
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+
+  .disclaimer .heading {
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+    font-size: 11px;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--rule);
+    text-align: center;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 480px) {
+    body { padding: 36px 20px 60px; }
+    .summary-bar { flex-direction: column; gap: 16px; }
+    .summary-bar .domains { text-align: left; }
+    .stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="brand">Nova Linh</div>
+
+  <h1 class="hero">SLEEP STACK:<br><span class="italic-accent">The Full Reset</span></h1>
+
+  <p class="hero-subtitle">Six things your body does wrong every single night. Six things you can fix this week. Backed by science. Built for results.</p>
+
+  <div class="summary-bar">
+    <div class="label">6<span class="small">Protocols</span></div>
+    <div class="domains">Magnesium · Light · Temperature · Breath · Timing · Wind-Down</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="num">6</div><div class="desc">Body Systems</div></div>
+    <div class="stat"><div class="num">200<span style="font-size:18px;">mg</span></div><div class="desc">Magnesium Dose</div></div>
+    <div class="stat"><div class="num">24</div><div class="desc">Hour Reset</div></div>
+    <div class="stat"><div class="num">30</div><div class="desc">Day Protocol</div></div>
+    <div class="stat"><div class="num word">FREE</div><div class="desc">Cost To You</div></div>
+    <div class="stat"><div class="num">7</div><div class="desc">Nights A Week</div></div>
+  </div>
+
+  <div class="index">
+    <div class="index-row"><div class="ch-num">CHAPTER 01</div><div class="ch-title">Magnesium Glycinate</div></div>
+    <div class="index-row"><div class="ch-num">CHAPTER 02</div><div class="ch-title">Morning Light Anchor</div></div>
+    <div class="index-row"><div class="ch-num">CHAPTER 03</div><div class="ch-title">Evening Light Hygiene</div></div>
+    <div class="index-row"><div class="ch-num">CHAPTER 04</div><div class="ch-title">Temperature Drop</div></div>
+    <div class="index-row"><div class="ch-num">CHAPTER 05</div><div class="ch-title">Wind-Down Breathing</div></div>
+    <div class="index-row"><div class="ch-num">CHAPTER 06</div><div class="ch-title">Sleep-Wake Timing</div></div>
+  </div>
+
+  <!-- CHAPTER 01 — MAGNESIUM -->
+  <section class="chapter">
+    <div class="ch-marker">Chapter 01 — The Mineral</div>
+    <h2 class="ch-headline">YOUR BODY IS <span class="italic-accent">starving</span> FOR MAGNESIUM.</h2>
+
+    <p class="body-text">Roughly half of adults in developed countries don't get enough magnesium from food. <strong>Magnesium is required for over 300 enzyme reactions, including the production of GABA — the neurotransmitter that calms your nervous system and lets you fall asleep.</strong> Low magnesium means an overactive nervous system at bedtime. Racing thoughts. Tense muscles. The 3 AM wake-up.</p>
+
+    <p class="body-text">Magnesium glycinate is the form that works. Glycine itself is a calming amino acid that crosses the blood-brain barrier and lowers core body temperature — both of which independently improve sleep. You get a double effect from one capsule.</p>
+
+    <p class="body-text">Studies show magnesium supplementation reduces sleep onset latency by around 17 minutes and increases total sleep time. It is gentle, well-tolerated, and unlike sleeping pills, it works with your biology rather than overriding it.</p>
+
+    <div class="pull-quote">"Magnesium glycinate is the closest thing to a non-negotiable in this entire stack. Fix this first."</div>
+
+    <div class="protocol">
+      <div class="protocol-title">The Protocol</div>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Choose magnesium glycinate (or bisglycinate)</h3>
+          <p>Avoid magnesium oxide — it has poor absorption and causes loose stools. Glycinate is the gentlest, best-absorbed form for sleep.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Start with 200mg of elemental magnesium</h3>
+          <p>Read the label carefully — "elemental magnesium" is the active dose, not the total capsule weight. Build up to 300–400mg if needed.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Take 1–2 hours before bed</h3>
+          <p>This gives your body time to absorb it before you lie down. Take with a small amount of food if you have a sensitive stomach.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>Stay consistent for 2–4 weeks</h3>
+          <p>Some people feel a difference within nights. Most need 2 to 4 weeks of nightly use to feel the full effect as tissue stores rebuild.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h3>Stay under 350mg supplemental per day</h3>
+          <p>Unless directed by a clinician. More is not better — excess magnesium causes digestive upset and can be problematic for those with kidney issues.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 02 — MORNING LIGHT -->
+  <section class="chapter">
+    <div class="ch-marker">Chapter 02 — The Light</div>
+    <h2 class="ch-headline">YOU HAVE BEEN WAKING UP <span class="italic-accent">wrong</span> YOUR ENTIRE LIFE.</h2>
+
+    <p class="body-text">Most adults reach for their phone before they have seen daylight. This is not a minor habit. <strong>You are starving your body of the single most important biological signal it receives all day.</strong> Without morning sunlight, your cortisol curve stays flat, your melatonin release at night is delayed by hours, and you wonder why you cannot fall asleep at 11 PM.</p>
+
+    <p class="body-text">Sunlight in the first hour of waking does one job: it tells your master clock — the suprachiasmatic nucleus — that the day has started. Every downstream system calibrates from that signal. Hormones. Body temperature. Hunger. Sleep pressure. Skip it and you are running on an unset clock.</p>
+
+    <div class="pull-quote">"Morning light is the most powerful sleep drug on earth — and it is free, legal, and outside your front door."</div>
+
+    <p class="body-text">Cloudy day? Doesn't matter. Even an overcast sky delivers ten to fifty times more lux than the brightest indoor lighting. Your eyes need photons through the front of the eye, not filtered through a window or sunglasses.</p>
+
+    <div class="protocol">
+      <div class="protocol-title">The Protocol</div>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Wake at the same time every day</h3>
+          <p>Including weekends. Your circadian rhythm does not know what a Saturday is. Variability of more than 30 minutes degrades sleep architecture.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Get outside within 30 minutes of waking</h3>
+          <p>5 to 10 minutes on a sunny day. 15 to 20 minutes if overcast. 25 to 30 if heavily clouded or you live somewhere far from the equator.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>No sunglasses for this window</h3>
+          <p>You do not need to stare at the sun — never do that. But the photons must reach your eyes directly. Through-window light is roughly 10x weaker.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>No screens until light is in</h3>
+          <p>Phone, laptop, TV — all delayed until after the sunlight window. Order matters. Light first, screens second.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h3>Do this 365 days a year</h3>
+          <p>This is not a hack. It is the foundation. Skip it and every other protocol in this guide produces a fraction of its effect.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 03 — EVENING LIGHT -->
+  <section class="chapter">
+    <div class="ch-marker">Chapter 03 — The Dark</div>
+    <h2 class="ch-headline">YOUR BEDROOM IS <span class="italic-accent">too bright</span> FOR YOUR BIOLOGY.</h2>
+
+    <p class="body-text">Artificial light at night does one thing your body cannot ignore: it suppresses melatonin. <strong>A single 100 lux exposure — about a typical hallway light — can cut melatonin production by 50%.</strong> Your body interprets bright evening light as a longer day. So it pushes sleep onset later. You are not "bad at sleeping." You are giving the wrong signals.</p>
+
+    <p class="body-text">Blue wavelengths are the most disruptive, but the truth is simpler: any bright overhead light after sunset is a problem. Dim, low, warm light from below eye level — lamps, candles, salt lamps — is what your nervous system reads as "evening."</p>
+
+    <div class="pull-quote">"You cannot sleep deeply in a room your body still thinks is daytime."</div>
+
+    <div class="protocol">
+      <div class="protocol-title">The Protocol</div>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Kill the overhead lights at sunset</h3>
+          <p>One bulb, low, warm. That is all the room needs after dark. Treat overhead lighting as a daytime tool only.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Screens off 60 minutes before bed</h3>
+          <p>If unavoidable, use night mode at the lowest brightness, or wear blue-blocking glasses. The closer the screen to your face, the worse the effect.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Bedroom must be cave-dark</h3>
+          <p>Blackout curtains. Cover LEDs from electronics. If you can see your hand, the room is too bright. Eye masks if light leaks remain.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>Red light only after 9 PM</h3>
+          <p>Red wavelengths do not suppress melatonin. Use red bulbs in bathrooms and hallways for night movement.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h3>No phone in the bedroom</h3>
+          <p>Charge it in another room. Buy a cheap alarm clock. The phone next to your head is destroying the last 60 minutes of every night.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 04 — TEMPERATURE -->
+  <section class="chapter">
+    <div class="ch-marker">Chapter 04 — The Cool</div>
+    <h2 class="ch-headline">YOUR BODY CANNOT SLEEP <span class="italic-accent">hot</span>.</h2>
+
+    <p class="body-text">Core body temperature must drop by approximately 1 to 1.5°C for sleep onset to occur. <strong>This is not a preference. It is mechanical.</strong> A bedroom that is too warm physically blocks the temperature drop your body is trying to execute. You toss. You wake up. You blame stress. The room was the problem.</p>
+
+    <p class="body-text">The counterintuitive trick: warming your skin actually cools your core. A hot shower 90 minutes before bed dilates surface blood vessels and dumps heat from your core. By the time you lie down, your core temperature is already dropping fast.</p>
+
+    <div class="pull-quote">"Heat is the silent insomnia. The bedroom that puts you to sleep is the one that feels almost too cold when you climb in."</div>
+
+    <div class="protocol">
+      <div class="protocol-title">The Protocol</div>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Bedroom at 18°C / 65°F or below</h3>
+          <p>The sweet spot is 16 to 19°C. If the room feels cool when you walk in, you are correct.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Hot shower 90 minutes before bed</h3>
+          <p>Not a quick rinse. 10 to 15 minutes, hot. The cooling effect that follows is what matters, not the heat itself.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Cool feet, warm socks</h3>
+          <p>Counterintuitive but proven. Warming the feet pulls heat away from the core via vasodilation. Light socks for cold feet, off if you run warm.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>Breathable bedding only</h3>
+          <p>Cotton, linen, bamboo. Synthetic sheets trap heat. If you wake up sweating, the bedding is the suspect before the room.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h3>One blanket lighter than feels right</h3>
+          <p>Adjust by season. Most people sleep under too much weight in summer. The body needs to dump heat, not insulate.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 05 — BREATHING -->
+  <section class="chapter">
+    <div class="ch-marker">Chapter 05 — The Breath</div>
+    <h2 class="ch-headline">YOUR NERVOUS SYSTEM IS <span class="italic-accent">still at work</span> AT BEDTIME.</h2>
+
+    <p class="body-text">You cannot fall asleep in a sympathetic state. <strong>Heart rate elevated, cortisol still circulating, mind running scenarios — your biology is doing the opposite of preparing for sleep.</strong> Lying down does not flip the switch. The breath does.</p>
+
+    <p class="body-text">Slow, extended exhales activate the vagus nerve and trigger the parasympathetic response — rest and digest, recovery mode. Within minutes, heart rate drops. Cortisol declines. The brain receives the signal that the body is safe. This is the bridge from awake to asleep.</p>
+
+    <div class="pull-quote">"You do not earn sleep by trying harder. You earn it by lengthening the exhale."</div>
+
+    <div class="protocol">
+      <div class="protocol-title">The 4-7-8 Protocol</div>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Lie flat, hand on belly</h3>
+          <p>Belly should rise on inhale, fall on exhale. Chest stays still. If your chest is moving, you are still in fight-or-flight.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Inhale through the nose — 4 counts</h3>
+          <p>Slow, quiet, full. Air falls into the belly. No effort.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Hold — 7 counts</h3>
+          <p>This is where the magic is. The hold deepens the parasympathetic shift. Do not skip.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>Exhale through pursed lips — 8 counts</h3>
+          <p>Long, slow, controlled. The exhale is twice as long as the inhale. This ratio is what triggers the vagal response.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h3>Five cycles minimum</h3>
+          <p>Most people are asleep before they finish. If you are not, repeat for 10 cycles. Do this every single night.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 06 — TIMING -->
+  <section class="chapter">
+    <div class="ch-marker">Chapter 06 — The Clock</div>
+    <h2 class="ch-headline"><span class="italic-accent">consistency</span> BEATS DURATION.</h2>
+
+    <p class="body-text">Eight hours of inconsistent sleep is worse than seven hours of consistent sleep. <strong>Your body runs on rhythm, not totals.</strong> Sleeping at midnight one day and 2 AM the next jet-lags your nervous system the same way flying across time zones does. You cannot catch up by sleeping in. You can only reset by being boring.</p>
+
+    <p class="body-text">A fixed wake time is the single most powerful lever you have. Wake time anchors the entire 24-hour cycle. Bedtime drifts; wake time must not.</p>
+
+    <div class="pull-quote">"Sleep architecture rewards repetition. The body that knows what is coming is the body that sleeps deeply."</div>
+
+    <div class="protocol">
+      <div class="protocol-title">The Protocol</div>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>Pick a wake time and never move it</h3>
+          <p>Including weekends. Especially weekends. Variability over 30 minutes is enough to disrupt the rhythm.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>Same bedtime within a 30-minute window</h3>
+          <p>Aim for 10 to 11 PM for most adults. Earlier if you wake at 5. Adjust to your obligations, but lock the window.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>Build a 60-minute wind-down block</h3>
+          <p>Same routine every night. Lights down. Phone out. Stretch, read, breathe. The brain needs a runway, not a lights-out switch.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>No catching up on weekends</h3>
+          <p>An extra two hours on Saturday morning is biological jet lag. You will feel it Sunday night and Monday morning.</p>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h3>Track for 30 days minimum</h3>
+          <p>The system needs three to four weeks to fully reset. Most people quit at day 5 because they expect overnight changes. Do not.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta">
+    <div class="label">The 30-Day Reset</div>
+    <h3>Start <span class="italic-accent">tonight</span>. Track for 30 nights.</h3>
+    <p>One protocol per week. Stack one on top of the other. By night 30 the system runs itself — and your body remembers what real sleep feels like.</p>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer">
+    <div class="heading">Disclaimer</div>
+    <p>This guide is for educational and informational purposes only. It does not constitute medical advice, diagnosis, or treatment. The protocols described are general lifestyle and wellness recommendations and should not replace consultation with a qualified healthcare professional.</p>
+    <br>
+    <p>If you have a diagnosed sleep disorder, chronic insomnia, sleep apnea, anxiety, depression, hormonal conditions, kidney disease, are pregnant or breastfeeding, or take any prescription medication, consult a licensed physician before starting magnesium supplementation or making any changes to your sleep routine. Magnesium can interact with certain medications including antibiotics, diuretics, and bisphosphonates. Do not discontinue or alter prescribed medication without medical supervision.</p>
+    <br>
+    <p>Individual responses to these protocols vary. Results are not guaranteed. Nova Linh and the author accept no liability for any outcome resulting from the use or misuse of this material.</p>
+  </div>
+
+  <footer>Nova Linh — End of Document</footer>
+
+</body>
+</html>
